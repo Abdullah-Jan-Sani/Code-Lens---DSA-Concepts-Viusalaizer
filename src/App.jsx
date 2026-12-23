@@ -6,6 +6,7 @@ import {
   BookOpen,
   Code2,
   Cpu,
+  Github,
   GitFork,
   Network,
   Share2,
@@ -397,14 +398,27 @@ export default function App() {
               </div>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setIsDrawerOpen(true)}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.055] hover:bg-white/[0.09] text-xs font-medium text-slate-200 border border-white/[0.08] hover:border-cyan-400/30 transition cursor-pointer"
-            >
-              <BookOpen className="w-4 h-4 text-cyan-400" />
-              Saved scenarios
-            </button>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://github.com/Abdullah-Jan-Sani/Code-Lens---DSA-Concepts-Viusalaizer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.055] hover:bg-white/[0.09] text-xs font-medium text-slate-200 border border-white/[0.08] hover:border-cyan-400/30 transition"
+                aria-label="View CodeLens on GitHub"
+              >
+                <Github className="w-4 h-4 text-cyan-400" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsDrawerOpen(true)}
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.055] hover:bg-white/[0.09] text-xs font-medium text-slate-200 border border-white/[0.08] hover:border-cyan-400/30 transition cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-cyan-400" />
+                <span className="hidden sm:inline">Saved scenarios</span>
+                <span className="sm:hidden">Saved</span>
+              </button>
+            </div>
           </div>
         </header>
 
