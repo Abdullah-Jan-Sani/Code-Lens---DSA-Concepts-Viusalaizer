@@ -6,6 +6,7 @@ import {
   BookOpen,
   Code2,
   Cpu,
+  ExternalLink,
   Github,
   GitFork,
   Network,
@@ -403,11 +404,13 @@ export default function App() {
                 href="https://github.com/Abdullah-Jan-Sani/Code-Lens---DSA-Concepts-Viusalaizer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.055] hover:bg-white/[0.09] text-xs font-medium text-slate-200 border border-white/[0.08] hover:border-cyan-400/30 transition"
-                aria-label="View CodeLens on GitHub"
+                className="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.055] hover:bg-white/[0.09] text-xs font-semibold text-slate-200 border border-white/[0.08] hover:border-cyan-400/30 transition"
+                aria-label="Open CodeLens GitHub repository in a new tab"
+                title="Open GitHub repository"
               >
                 <Github className="w-4 h-4 text-cyan-400" />
-                <span className="hidden sm:inline">GitHub</span>
+                <span className="hidden sm:inline">Repository</span>
+                <ExternalLink className="hidden lg:block w-3 h-3 text-slate-500 group-hover:text-cyan-300 transition-colors" />
               </a>
               <button
                 type="button"
