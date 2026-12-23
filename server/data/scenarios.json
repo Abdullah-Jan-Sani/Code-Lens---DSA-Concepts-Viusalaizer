@@ -1,0 +1,229 @@
+[
+  {
+    "id": 1,
+    "slug": "quicksort-pivot",
+    "title": "QuickSort — Partition & Pivot Trace",
+    "description": "In-place Lomuto partition QuickSort with live pointer badges, swap highlights, and recursion call stack.",
+    "mode": "sorting",
+    "algorithm": "quicksort",
+    "is_featured": true,
+    "code": "// QuickSort with Lomuto Partitioning\n// Edit the array or algorithm and click \"Run & Trace\"!\nconst arr = __INPUT_ARRAY__;\n\nfunction swap(a, i, j) {\n  const temp = a[i];\n  a[i] = a[j];\n  a[j] = temp;\n}\n\nfunction partition(a, low, high) {\n  const pivot = a[high];\n  let i = low - 1;\n  for (let j = low; j < high; j++) {\n    if (a[j] <= pivot) {\n      i++;\n      if (i !== j) swap(a, i, j);\n    }\n  }\n  swap(a, i + 1, high);\n  return i + 1;\n}\n\nfunction quickSort(a, low, high) {\n  if (low < high) {\n    const p = partition(a, low, high);\n    quickSort(a, low, p - 1);\n    quickSort(a, p + 1, high);\n  }\n}\n\nquickSort(arr, 0, arr.length - 1);",
+    "state_json": {
+      "array": [
+        64,
+        25,
+        88,
+        12,
+        47,
+        19,
+        73,
+        35,
+        52,
+        10
+      ]
+    },
+    "views": 0,
+    "created_at": "2026-12-11T13:21:02.917Z",
+    "updated_at": "2026-12-11T13:21:02.917Z"
+  },
+  {
+    "id": 2,
+    "slug": "dijkstra-network",
+    "title": "Dijkstra's Shortest Path — Interactive Graph",
+    "description": "Drag nodes around, click edges to adjust weights, set start/target nodes, and watch shortest-path relaxation.",
+    "mode": "graph",
+    "algorithm": "dijkstra",
+    "is_featured": true,
+    "code": "// Dijkstra's Shortest Path Algorithm\n// Drag nodes on the canvas or edit edge weights!\nfunction dijkstra(graph, startId, targetId) {\n  const dist = {};\n  const prev = {};\n  const visited = new Set();\n  const pq = [{ id: startId, d: 0 }];\n\n  for (const node of graph.nodes) {\n    dist[node.id] = node.id === startId ? 0 : Infinity;\n    prev[node.id] = null;\n  }\n\n  while (pq.length > 0) {\n    pq.sort((a, b) => a.d - b.d);\n    const { id: u, d } = pq.shift();\n    if (visited.has(u)) continue;\n    visited.add(u);\n    if (u === targetId) break;\n\n    for (const edge of graph.neighbors(u)) {\n      if (visited.has(edge.to)) continue;\n      const alt = d + edge.weight;\n      if (alt < dist[edge.to]) {\n        dist[edge.to] = alt;\n        prev[edge.to] = u;\n        pq.push({ id: edge.to, d: alt });\n      }\n    }\n  }\n  return { dist, prev };\n}",
+    "state_json": {
+      "startNode": "A",
+      "targetNode": "F",
+      "nodes": [
+        {
+          "id": "A",
+          "label": "A",
+          "x": 110,
+          "y": 200
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "x": 260,
+          "y": 95
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "x": 260,
+          "y": 310
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 440,
+          "y": 100
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 440,
+          "y": 305
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 595,
+          "y": 200
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "A",
+          "to": "B",
+          "weight": 4
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "to": "C",
+          "weight": 2
+        },
+        {
+          "id": "e3",
+          "from": "B",
+          "to": "C",
+          "weight": 1
+        },
+        {
+          "id": "e4",
+          "from": "B",
+          "to": "D",
+          "weight": 5
+        },
+        {
+          "id": "e5",
+          "from": "C",
+          "to": "E",
+          "weight": 8
+        },
+        {
+          "id": "e6",
+          "from": "C",
+          "to": "D",
+          "weight": 10
+        },
+        {
+          "id": "e7",
+          "from": "D",
+          "to": "E",
+          "weight": 2
+        },
+        {
+          "id": "e8",
+          "from": "D",
+          "to": "F",
+          "weight": 6
+        },
+        {
+          "id": "e9",
+          "from": "E",
+          "to": "F",
+          "weight": 3
+        }
+      ]
+    },
+    "views": 0,
+    "created_at": "2026-12-11T13:21:02.917Z",
+    "updated_at": "2026-12-11T13:21:02.917Z"
+  },
+  {
+    "id": 3,
+    "slug": "bst-operations",
+    "title": "Binary Search Tree — Insert & Search Probe",
+    "description": "Watch pointer probes descend left/right subtrees during BST insertion and search queries.",
+    "mode": "bst",
+    "algorithm": "bst",
+    "is_featured": true,
+    "code": "// Binary Search Tree Insert & Search\nclass Node {\n  constructor(val) {\n    this.val = val;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nfunction insert(root, val) {\n  if (!root) return new Node(val);\n  if (val < root.val) {\n    root.left = insert(root.left, val);\n  } else if (val > root.val) {\n    root.right = insert(root.right, val);\n  }\n  return root;\n}\n\nfunction search(root, target) {\n  let curr = root;\n  while (curr !== null) {\n    if (target === curr.val) return curr;\n    curr = target < curr.val ? curr.left : curr.right;\n  }\n  return null;\n}",
+    "state_json": {
+      "values": [
+        50,
+        30,
+        70,
+        20,
+        40,
+        60,
+        80,
+        15,
+        35,
+        65
+      ],
+      "searchTarget": 35
+    },
+    "views": 0,
+    "created_at": "2026-12-11T13:21:02.917Z",
+    "updated_at": "2026-12-11T13:21:02.917Z"
+  },
+  {
+    "id": 4,
+    "slug": "heap-allocator",
+    "title": "Heap Memory Allocator — First-Fit & Coalescing",
+    "description": "Visualize dynamic heap allocation, pointer bindings, fragmentation, and adjacent block coalescing on free().",
+    "mode": "memory",
+    "algorithm": "first-fit",
+    "is_featured": true,
+    "code": "// Dynamic Heap Memory Allocator Simulation\n// Watch 256-byte arena blocks allocate, fragment, and coalesce!\nconst arena = new HeapArena(256);\n\nconst bufA = arena.malloc(\"bufA\", 48);\nconst bufB = arena.malloc(\"bufB\", 64);\nconst bufC = arena.malloc(\"bufC\", 32);\narena.free(\"bufB\");           // Creates 64B free hole\nconst bufD = arena.malloc(\"bufD\", 28); // First-fit splits hole\nconst bufE = arena.malloc(\"bufE\", 48); // Placed after bufC\narena.free(\"bufA\");\narena.free(\"bufD\");           // Coalesces adjacent free blocks!\nconst big  = arena.malloc(\"big\", 80);",
+    "state_json": {
+      "arenaSize": 256,
+      "strategy": "first-fit",
+      "operations": [
+        {
+          "op": "malloc",
+          "label": "bufA",
+          "size": 48
+        },
+        {
+          "op": "malloc",
+          "label": "bufB",
+          "size": 64
+        },
+        {
+          "op": "malloc",
+          "label": "bufC",
+          "size": 32
+        },
+        {
+          "op": "free",
+          "label": "bufB"
+        },
+        {
+          "op": "malloc",
+          "label": "bufD",
+          "size": 28
+        },
+        {
+          "op": "malloc",
+          "label": "bufE",
+          "size": 48
+        },
+        {
+          "op": "free",
+          "label": "bufA"
+        },
+        {
+          "op": "free",
+          "label": "bufD"
+        },
+        {
+          "op": "malloc",
+          "label": "big",
+          "size": 80
+        }
+      ]
+    },
+    "views": 0,
+    "created_at": "2026-12-11T13:21:02.917Z",
+    "updated_at": "2026-12-11T13:21:02.917Z"
+  }
+]
